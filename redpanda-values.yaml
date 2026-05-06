@@ -1,0 +1,62 @@
+# redpanda-values.yaml
+# Local kind profile: keep Redpanda lightweight and cert-manager-free.
+
+resources:
+  cpu:
+    cores: 2
+  memory:
+    container:
+      min: 4Gi
+      max: 4Gi
+
+storage:
+  persistentVolume:
+    size: 20Gi
+
+config:
+  cluster:
+    # Maximize throughput for demo
+    kafka_batch_max_bytes: 1048576        # 1MB batches
+    compacted_log_segment_size: 67108864  # 64MB segments
+    
+  tunable:
+    kafka_connection_rate_limit: 0        # unlimited
+    max_kafka_throttle_delay_ms: 0
+
+statefulset:
+  replicas: 1
+  updateStrategy:
+    type: RollingUpdate
+
+# Keep local demo simple: no external listeners and no cert-manager dependency.
+external:
+  enabled: false
+  service:
+    enabled: false
+
+tls:
+  enabled: false
+  certs: {}
+
+listeners:
+  admin:
+    tls:
+      enabled: false
+  kafka:
+    tls:
+      enabled: false
+  rpc:
+    tls:
+      enabled: false
+  schemaRegistry:
+    enabled: false
+  http:
+    enabled: false
+
+# Topic auto-creation
+console:
+  enabled: false  # Skip console for lean demo setup
+
+# Override to create topic on startup  
+post_install_job:
+  enabled: false
