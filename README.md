@@ -36,6 +36,7 @@ flowchart LR
 - `manifests.yaml` - Redis + ingest deployments/services + HPA
 - `redpanda-values.yaml` - Redpanda Helm values for local demo usage
 - `setup.sh` - setup helper script
+- `scripts/teardown.sh` - tear down kind cluster or only the demo namespace
 - `mnt/user-data/outputs/demo-stack/loadgen/main.go` - load generator
 
 ## Prerequisites
@@ -53,7 +54,7 @@ Install and verify:
 ### 1) Make scripts executable
 
 ```bash
-chmod +x setup.sh scripts/run-demo.sh scripts/run-demo-incluster.sh scripts/open-dashboard.sh
+chmod +x setup.sh scripts/run-demo.sh scripts/run-demo-incluster.sh scripts/open-dashboard.sh scripts/teardown.sh
 ```
 
 ### 2) Setup local stack
@@ -61,6 +62,14 @@ chmod +x setup.sh scripts/run-demo.sh scripts/run-demo-incluster.sh scripts/open
 ```bash
 ./setup.sh
 ```
+
+To remove the demo afterwards (deletes the `demo` kind cluster):
+
+```bash
+./scripts/teardown.sh
+```
+
+Use `./scripts/teardown.sh --yes` to skip confirmation, or `./scripts/teardown.sh --namespace-only` to keep the cluster and only drop the Helm release plus `demo` namespace.
 
 ### 3) Run load test (2M requests)
 
